@@ -225,42 +225,38 @@ const card=(name,body)=>'<article class="programme-kpi" style="grid-column:1/-1"
 const status=s=>{if(!s||!s.data)return l.missing;const stale=s.as_of&&Date.now()-Date.parse(s.as_of)>28*86400000;return [l[s.status]||s.status,s.as_of,stale?l.stale:''].filter(Boolean).map(esc).join(' · ');};
 const bars=(items)=>{let max=Math.max(1,...items.map(x=>x[1]||0));return items.map(([k,n,c])=>'<div style="margin:8px 0"><div style="display:flex;justify-content:space-between">'+esc(k)+'<b>'+number(n)+'</b></div><div style="height:12px;background:#edf2f0;border-radius:4px"><div style="height:100%;background:'+c+';width:'+(100*(n||0)/max)+'%"></div></div></div>').join('')};
 const positiveBars=items=>{const max=Math.max(1,...items.map(x=>x[1]||0));return items.map(([name,total,pos,tested])=>{const valid=Number.isInteger(total)&&Number.isInteger(pos)&&pos>=0&&pos<=total;return '<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(name)+'</b><span style="color:#a32c88">'+(valid&&tested!==0?number(pos)+' positifs':tested===0?'Pas encore testé':l.missing)+'</span></div>'+(Number.isInteger(total)?'<div style="display:flex;align-items:center;gap:8px"><div style="width:'+(total/max*88)+'%;height:18px;background:#b8c0c8;border-radius:4px;overflow:hidden"><div style="height:100%;background:#a32c88;width:'+(valid&&total?100*pos/total:0)+'%"></div></div><b>'+number(total)+'</b></div>':'<p>'+l.missing+'</p>')+(Number.isInteger(tested)?'<small>'+number(tested)+' testés</small>':'')+'</div>';}).join('')+'<p style="font-size:.85em"><span style="color:#a32c88">■</span> Positifs déclarés &nbsp; <span style="color:#b8c0c8">■</span> Reste du total (pas nécessairement négatif)</p>';};
+
 document.getElementById('programme-overview').hidden=false;document.getElementById('site-detail').hidden=true;
 document.getElementById('dashboard-title').textContent=id==='all'?l.overall:dashboard.sites[id].label;
-document.getElementById('dashboard-lead').textContent=l.lead;document.getElementById('updated').textContent=l.source;document.getElementById('source').textContent='REDCap';
-let html='';
+document.getElementById('dashboard-lead').textContent=l.lead;document.getElementById('updated').textContent='2026-12-04';document.getElementById('source').textContent="REDCap et rapport préliminaire du site nigérian";
+let html='';const nr=dashboard.nigeria_site_report, ga=streams.gambia?.community?.data, hh=dashboard.household_surveillance?.gambia;
+const total=(a,i)=>a.reduce((s,x)=>s+x[i],0);
+const animalName=k=>(animalIcons[k-1]||'🐾')+' '+(speciesLabels[k-1]||k);
+const envNames={"wastewater":"Eaux usées","slab":"Dalle d’abattage","bench":"Table d’abattage","floor":"Sol d’abattage"};
+const reportNote='<p>'+"Rapport préliminaire transmis le 4 décembre ; période cumulative non confirmée. Non rapproché avec REDCap."+'</p>';
+const culture=(name,a)=>[name,a?.collected,a?.culture_positive,a?.culture_tested];
+const recruitment=r=>bars(['cases','controls','household'].map((k,i)=>[l[k],r?.[k],['#a32c88','#3978b5','#78848d'][i]]));
 if(id==='all'){
-const sum=(k,f)=>{let ss=ids.map(c=>streams[c]?.[k]).filter(s=>s?.data&&Number.isInteger(f(s.data)));return [ss.length?ss.reduce((a,s)=>a+f(s.data),0):null,ss.length,ss.map(s=>s.as_of).filter(Boolean).sort()[0]]};
-for(const [k,key,f] of [['recruitment','screened_record_ids',x=>x.screened_record_ids],['recruitment','cases',x=>x.cases],['human_collection','collected',x=>x.collected],['community','animal_sampling_records',x=>x.animal.animal_sampling_records]]){let [n,c,dt]=sum(k,f);html+='<article class="programme-kpi"><strong>'+number(n)+'</strong><b>'+title(key)+'</b><span>'+l.partial+' · '+l.coverage+': '+c+' · '+esc(dt)+'</span></article>';}
-const ga=streams.gambia?.community?.data;if(ga?.animal&&ga?.environment){html+=card('Surveillance communautaire — total préliminaire des deux sites',grid(metric('animal_sampling_records',ga.animal.animal_sampling_records+83)+metric('collected',ga.animal.collected+166)+metric('environment',ga.environment.collected+21))+'<p>Gambie : REDCap ; Nigeria : rapport du site transmis le 4 décembre. Les enregistrements animaux et les animaux déclarés sont combinés à titre provisoire. Période cumulative nigériane non confirmée.</p>'+positiveBars([['Gambie — culture animale',ga.animal.collected,ga.animal.culture_positive,ga.animal.culture_tested],['Nigeria — PCR animale (animaux échantillonnés)',83,15,83],['Nigeria — culture environnementale',21,3,21],['Nigeria — PCR environnementale',21,2,21]]));}
-html+=card(l.recruitment,bars(['cases','controls','household'].map((k,i)=>[l[k],sum('recruitment',x=>x[k])[0],['#a32c88','#3978b5','#78848d'][i]])));
-html+=card(l.country,['screened_record_ids','cases','collected'].map(k=>'<h4>'+title(k)+'</h4>'+bars(ids.map((c,i)=>[dashboard.sites[c].label,streams[c]?.[k==='collected'?'human_collection':'recruitment']?.data?.[k],['#168477','#e4a64c','#78848d'][i]]))).join(''));
+const g=streams.gambia.recruitment.data,n=streams.nigeria.recruitment.data;
+html+=card("Vue d’ensemble — deux sites déclarants",grid(metric('cases',g.cases+n.cases)+metric('controls',g.controls)+metric('household',g.household)+metric('collected',614))+'<p>'+"237 participants ; témoins et membres des ménages : Gambie uniquement."+'</p>'+recruitment({cases:g.cases+n.cases,controls:g.controls,household:g.household}));
+if(nr&&ga){html+=card("Surveillance communautaire",grid(metric('animal_sampling_records',ga.animal.animal_sampling_records+total(nr.animals,1))+metric('collected',ga.animal.collected+nr.animal_specimens)+metric('environment',ga.environment.collected+total(nr.environment,1)))+reportNote+'<p>'+"Enregistrements animaux et animaux déclarés combinés ; prélèvements des ménages exclus."+'</p>'+positiveBars([culture('Gambia — culture',ga.animal),['Nigeria — PCR',total(nr.animals,1),total(nr.animals,2),total(nr.animals,1)]])+'<p>'+"Gambie : prélèvements ; Nigeria : animaux échantillonnés. Tests et unités différents."+'</p>');}
+html+=card("Laboratoire humain — Gambie",positiveBars([['Culture',597,22,271],['PCR',597,18,76]]));
+if(nr)html+=card("Environnement communautaire",positiveBars([culture('Gambia — culture',ga.environment),['Nigeria — culture',total(nr.environment,1),total(nr.environment,2),total(nr.environment,1)],['Nigeria — PCR',total(nr.environment,1),total(nr.environment,3),total(nr.environment,1)]]));
+html+=card(l.country,ids.map(c=>'<h4>'+esc(dashboard.sites[c].label)+'</h4><p>'+status(streams[c]?.recruitment)+'</p>'+grid(metric('cases',streams[c]?.recruitment?.data?.cases)+metric('collected',streams[c]?.human_collection?.data?.collected))).join(''));
+}else{
+const b=streams[id]||{},r=b.recruitment?.data,h=b.human_lab?.data,m=b.community?.data;
+html+=card(l.recruitment,'<p>'+status(b.recruitment)+'</p>'+grid(['screened_record_ids','eligible','cases','controls','household'].map(k=>metric(k,r?.[k])).join(''))+recruitment(r));
+html+=card("Surveillance humaine",'<p>'+status(b.human_collection)+'</p>'+grid(metric('collected',b.human_collection?.data?.collected)+metric('received',h?.received))+(h?positiveBars([['Culture',b.human_collection.data.collected,h.culture_positive,h.culture_tested],['PCR',b.human_collection.data.collected,h.pcr_positive,h.pcr_tested]]):'<p>'+"Résultats de laboratoire non publiés."+'</p>'));
+if(m?.animal){const a=m.animal;html+=card("Surveillance animale communautaire",'<p>'+status(b.community)+'</p>'+grid(metric('animal_sampling_records',a.animal_sampling_records)+metric('collected',a.collected)+metric('received',a.received))+positiveBars([culture('Culture',a)])+'<h4>'+l.species+'</h4>'+positiveBars(Object.entries(a.species_results||{}).sort((a,b)=>b[1].sampling_records-a[1].sampling_records).map(([k,v])=>[animalName(Number(k)),v.sampling_records,v.positive_sampling_records,v.tested_sampling_records]))+'<p>'+l.unique+'</p>');html+=card("Environnement et eau communautaires",positiveBars([culture(l.environment,m.environment),culture(l.water,m.water)]));}
+if(id==='gambia'&&hh)html+=card("Surveillance des ménages",positiveBars(['animal','environment','water'].map(k=>[l[k],...([hh[k][0],hh[k][2],hh[k][1]])])));
+if(id==='nigeria'&&nr){html+=card("Animaux communautaires — rapport du site",reportNote+grid(metric('animals_sampled',total(nr.animals,1))+metric('collected',nr.animal_specimens)+metric('pcr_positive',total(nr.animals,2)))+positiveBars(nr.animals.map(([k,n,p])=>[animalName(k)+' — PCR',n,p,n])));html+=card("Environnement communautaire — rapport du site",reportNote+positiveBars(nr.environment.flatMap(([k,n,c,p])=>[[envNames[k]+' — culture',n,c,n],[envNames[k]+' — PCR',n,p,n]])));}
+if(!m&&id!=='nigeria')html+=card(l.community,'<p>'+l.missing+'</p>');
 }
-for(const c of ids){let blocks=streams[c]||{};
-if(id!=='all'){
-const h=blocks.human_lab?.data, m=blocks.community?.data;
-const detection=[['Prélèvements humains — culture',blocks.human_collection?.data?.collected,h?.culture_positive,h?.culture_tested],['Prélèvements humains — PCR',blocks.human_collection?.data?.collected,h?.pcr_positive,h?.pcr_tested],...['animal','environment','water'].map(k=>[l[k]+' — communauté',m?.[k]?.collected,m?.[k]?.culture_positive,m?.[k]?.culture_tested])];
-if(detection.some(x=>Number.isInteger(x[3])))html+=card('Détection présomptive de Campylobacter',positiveBars(detection)+'<p>Résultats provisoires par prélèvement. Culture et PCR peuvent se chevaucher.</p>');
-}
-if(c==='nigeria'){
-const animalReport=[["🐄 Bovins",30,7],["🐑 Moutons",21,3],["🐐 Chèvres",31,4],["🐴 Cheval",1,1]], environmentReport=[["Eaux usées de l’abattoir",12,1,1],["Dalle d’abattage",5,2,1],["Table d’abattage",2,0,0],["Sol d’abattage",2,0,0]];
-const reportNote='<p>Données préliminaires du rapport du site transmis le 4 décembre 2026. Non rapprochées avec REDCap ; période cumulative non confirmée.</p>';
-html+=card('Animaux — rapport du site',reportNote+grid(metric('animals_sampled',83)+metric('collected',166)+metric('pcr_positive',15))+'<p>83 prélèvements CS et 83 CA ; 83 tests par culture et 83 par PCR.</p>'+positiveBars(animalReport.map(([name,n,p])=>[name+' — PCR',n,p,n])));
-html+=card('Environnement — rapport du site',reportNote+grid(metric('collected',21)+metric('culture_positive',3)+metric('pcr_positive',2))+positiveBars(environmentReport.flatMap(([name,n,c,p])=>[[name+' — culture',n,c,n],[name+' — PCR',n,p,n]]))+'<p>Les résultats de culture et PCR peuvent se chevaucher.</p>');
-}
-for(const k of ['recruitment','human_collection','human_lab','community','earlier_report']){
-let s=blocks[k];if(k==='earlier_report'&&(!s?.data||blocks.community?.data||(c==='nigeria')))continue;
-if(id==='all'&&['recruitment','human_collection','human_lab'].includes(k))continue;
-let body='<p>'+status(s)+'</p>';
-if(s?.data){if(k==='community'){for(const t of ['animal','environment','water']){let a=s.data[t];if(!a)continue;body+='<h4>'+title(t)+'</h4>'+grid(Object.entries(a).filter(([key,v])=>key!=='species_sampling_records').map(([key,v])=>metric(key,v)).join(''));if(id!=='all')body+=positiveBars([[title(t)+' — '+l.culture_positive,a.collected,a.culture_positive,a.culture_tested]]);if(a.species_sampling_records)body+='<h4>'+l.species+'</h4>'+bars(Object.entries(a.species_sampling_records).sort((a,b)=>b[1]-a[1]).map(([key,v])=>[(animalIcons[Number(key)-1]||'🐾')+' '+(speciesLabels[Number(key)-1]||(true?'Inconnu / contradictoire':'Unknown / conflicting')),v,'#168477']))+'<p>'+l.unique+'</p>';}}
-else {body+=grid(Object.entries(s.data).map(([key,v])=>metric(key,v)).join(''));if(id!=='all'&&k==='recruitment')body+=bars(['cases','controls','household'].map((key,i)=>[l[key],s.data[key],['#a32c88','#3978b5','#78848d'][i]]));if(id!=='all'&&k==='human_lab'){body+='<h4>Traitement des prélèvements</h4>'+bars([[l.collected,blocks.human_collection?.data?.collected,'#78848d'],[l.received,s.data.received,'#168477']]);body+='<h4>Culture et PCR (résultats par prélèvement)</h4>'+positiveBars([[l.culture_positive,blocks.human_collection?.data?.collected,s.data.culture_positive,s.data.culture_tested],[l.pcr_positive,blocks.human_collection?.data?.collected,s.data.pcr_positive,s.data.pcr_tested]]);}}}else if(c==='nigeria'&&k==='human_lab'){body+='<p>Résultats en cours de rapprochement avec les identifiants de réception.</p>';}
-html+=card(dashboard.sites[c].label+' — '+l[k],body);
-}}
+html+='<article class="programme-kpi" style="grid-column:1/-1"><p>'+"Résultats provisoires. Culture et PCR peuvent se chevaucher. Le gris inclut les prélèvements en attente de test ; les données manquantes ne sont pas des zéros."+'</p></article>';
 document.getElementById('programme-summary').innerHTML=html;
 if(id==='all'&&dashboard.pooled_demographics?.children&&dashboard.pooled_demographics?.activity)renderPooledDemographics();
 document.getElementById('site-status-grid').innerHTML='';
 }
-
 function renderProgramme(){renderStreams('all');}
 function renderSite(id){renderStreams(id);}
 
