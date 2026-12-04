@@ -192,6 +192,11 @@ html+=card(l.recruitment,bars(['cases','controls','household'].map((k,i)=>[l[k],
 html+=card(l.country,['screened_record_ids','cases','collected'].map(k=>'<h4>'+title(k)+'</h4>'+bars(ids.map((c,i)=>[dashboard.sites[c].label,streams[c]?.[k==='collected'?'human_collection':'recruitment']?.data?.[k],['#168477','#e4a64c','#78848d'][i]]))).join(''));
 }
 for(const c of ids){let blocks=streams[c]||{};
+if(id!=='all'){
+const h=blocks.human_lab?.data, m=blocks.community?.data;
+const detection=[['Human specimens — culture',h?.culture_positive,h?.culture_tested],['Human specimens — PCR',h?.pcr_positive,h?.pcr_tested],...['animal','environment','water'].map(k=>[l[k]+' — community',m?.[k]?.culture_positive,m?.[k]?.culture_tested])];
+if(detection.some(x=>Number.isInteger(x[2]))){html+=card('Putative Campylobacter detection',detection.map(([name,p,t])=>'<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:12px"><b>'+esc(name)+'</b><strong style="color:#a32c88">'+(t>0?number(p):'—')+'</strong></div>'+(t>0?'<div style="display:flex;height:14px;border-radius:5px;overflow:hidden;background:#b8c0c8"><div style="background:#a32c88;width:'+(100*p/t)+'%"></div></div><small>'+number(p)+' putative positives · '+number(t)+' tested</small>':'<small>'+(t===0?'Not yet tested':l.missing)+'</small>')+'</div>').join('')+'<p>Provisional specimen-level results. Culture and PCR may overlap.</p>');}
+}
 for(const k of ['recruitment','human_collection','human_lab','community','earlier_report']){
 let s=blocks[k];if(k==='earlier_report'&&(!s?.data||blocks.community?.data))continue;
 if(id==='all'&&['recruitment','human_collection','human_lab'].includes(k))continue;
