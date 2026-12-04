@@ -972,9 +972,15 @@
         "as_of": "2026-12-04"
       },
       "human_lab": {
-        "data": null,
-        "status": "missing",
-        "as_of": null
+        "data": {
+          "received": 593,
+          "culture_tested": 271,
+          "culture_positive": 22,
+          "pcr_tested": 76,
+          "pcr_positive": 18
+        },
+        "status": "provisional",
+        "as_of": "2026-12-04"
       }
     },
     "nigeria": {
