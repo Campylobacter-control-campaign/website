@@ -953,6 +953,43 @@
               "5": 43,
               "6": 1,
               "7": 23
+            },
+            "species_results": {
+              "1": {
+                "sampling_records": 71,
+                "tested_sampling_records": 69,
+                "positive_sampling_records": 34
+              },
+              "2": {
+                "sampling_records": 31,
+                "tested_sampling_records": 31,
+                "positive_sampling_records": 0
+              },
+              "3": {
+                "sampling_records": 24,
+                "tested_sampling_records": 24,
+                "positive_sampling_records": 1
+              },
+              "4": {
+                "sampling_records": 30,
+                "tested_sampling_records": 30,
+                "positive_sampling_records": 0
+              },
+              "5": {
+                "sampling_records": 43,
+                "tested_sampling_records": 43,
+                "positive_sampling_records": 4
+              },
+              "6": {
+                "sampling_records": 1,
+                "tested_sampling_records": 1,
+                "positive_sampling_records": 0
+              },
+              "7": {
+                "sampling_records": 23,
+                "tested_sampling_records": 23,
+                "positive_sampling_records": 1
+              }
             }
           },
           "environment": {
@@ -1042,5 +1079,78 @@
         "as_of": null
       }
     }
+  },
+  "household_surveillance": {
+    "gambia": {
+      "as_of": "2026-12-04",
+      "animal": [
+        54,
+        23,
+        4
+      ],
+      "environment": [
+        54,
+        42,
+        0
+      ],
+      "water": [
+        36,
+        10,
+        0
+      ]
+    }
+  },
+  "nigeria_site_report": {
+    "as_of": "2026-12-04",
+    "status": "preliminary",
+    "animals": [
+      [
+        2,
+        30,
+        7
+      ],
+      [
+        5,
+        21,
+        3
+      ],
+      [
+        4,
+        31,
+        4
+      ],
+      [
+        3,
+        1,
+        1
+      ]
+    ],
+    "environment": [
+      [
+        "wastewater",
+        12,
+        1,
+        1
+      ],
+      [
+        "slab",
+        5,
+        2,
+        1
+      ],
+      [
+        "bench",
+        2,
+        0,
+        0
+      ],
+      [
+        "floor",
+        2,
+        0,
+        0
+      ]
+    ],
+    "animal_specimens": 166
   }
 }
