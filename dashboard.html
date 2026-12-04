@@ -175,6 +175,7 @@ function renderStreams(id){
 const l=streamLabels, ids=id==='all'?['gambia','nigeria','cote-divoire']:[id], streams=dashboard.streams||{};
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const title=(k)=>esc(l[k]||k), number=n=>n==null?l.missing:fmt(n);
+const animalIcons=['🐔','🐄','🐴','🐐','🐑','🐏','🐖','🐕','🐒','🐈','🐾'];
 const metric=(k,n)=>'<div><strong>'+number(n)+'</strong><span>'+title(k)+'</span></div>';
 const grid=x=>'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px">'+x+'</div>';
 const card=(name,body)=>'<article class="programme-kpi" style="grid-column:1/-1"><h3>'+esc(name)+'</h3>'+body+'</article>';
@@ -195,8 +196,8 @@ for(const k of ['recruitment','human_collection','human_lab','community','earlie
 let s=blocks[k];if(k==='earlier_report'&&(!s?.data||blocks.community?.data))continue;
 if(id==='all'&&['recruitment','human_collection','human_lab'].includes(k))continue;
 let body='<p>'+status(s)+'</p>';
-if(s?.data){if(k==='community'){for(const t of ['animal','environment','water']){let a=s.data[t];if(!a)continue;body+='<h4>'+title(t)+'</h4>'+grid(Object.entries(a).filter(([key,v])=>key!=='species_sampling_records').map(([key,v])=>metric(key,v)).join(''));if(a.species_sampling_records)body+='<h4>'+l.species+'</h4>'+bars(Object.entries(a.species_sampling_records).sort((a,b)=>b[1]-a[1]).map(([key,v])=>[speciesLabels[Number(key)-1]||(false?'Inconnu / contradictoire':'Unknown / conflicting'),v,'#168477']))+'<p>'+l.unique+'</p>';}}
-else body+=grid(Object.entries(s.data).map(([key,v])=>metric(key,v)).join(''));}
+if(s?.data){if(k==='community'){for(const t of ['animal','environment','water']){let a=s.data[t];if(!a)continue;body+='<h4>'+title(t)+'</h4>'+grid(Object.entries(a).filter(([key,v])=>key!=='species_sampling_records').map(([key,v])=>metric(key,v)).join(''));if(id!=='all')body+=bars(['collected','received','culture_tested','culture_positive'].map((key,i)=>[l[key],a[key],['#78848d','#168477','#3978b5','#a32c88'][i]]));if(a.species_sampling_records)body+='<h4>'+l.species+'</h4>'+bars(Object.entries(a.species_sampling_records).sort((a,b)=>b[1]-a[1]).map(([key,v])=>[(animalIcons[Number(key)-1]||'🐾')+' '+(speciesLabels[Number(key)-1]||(false?'Inconnu / contradictoire':'Unknown / conflicting')),v,'#168477']))+'<p>'+l.unique+'</p>';}}
+else {body+=grid(Object.entries(s.data).map(([key,v])=>metric(key,v)).join(''));if(id!=='all'&&k==='recruitment')body+=bars(['cases','controls','household'].map((key,i)=>[l[key],s.data[key],['#a32c88','#3978b5','#78848d'][i]]));if(id!=='all'&&k==='human_lab'){body+='<h4>Specimen processing</h4>'+bars([[l.collected,blocks.human_collection?.data?.collected,'#78848d'],[l.received,s.data.received,'#168477']]);body+='<h4>Culture and PCR (specimen results)</h4>'+bars(['culture_tested','culture_positive','pcr_tested','pcr_positive'].map((key,i)=>[l[key],s.data[key],['#168477','#a32c88','#3978b5','#a32c88'][i]]));}}}else if(c==='nigeria'&&k==='human_lab'){body+='<p>Laboratory results awaiting reconciliation with specimen reception IDs.</p>';}
 html+=card(dashboard.sites[c].label+' — '+l[k],body);
 }}
 document.getElementById('programme-summary').innerHTML=html;
