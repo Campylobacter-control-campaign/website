@@ -185,7 +185,7 @@ const positiveBars=items=>{const max=Math.max(1,...items.map(x=>x[1]||0));return
 
 document.getElementById('programme-overview').hidden=false;document.getElementById('site-detail').hidden=true;
 document.getElementById('dashboard-title').textContent=id==='all'?l.overall:dashboard.sites[id].label;
-document.getElementById('dashboard-lead').textContent=l.lead;document.getElementById('updated').textContent='2026-12-04';document.getElementById('source').textContent="REDCap and preliminary Nigerian site report";
+document.getElementById('dashboard-lead').textContent=l.lead;document.getElementById('updated').textContent=dashboard.updated;document.getElementById('source').textContent="REDCap and preliminary Nigerian site report";
 let html='';const nr=dashboard.nigeria_site_report, ga=streams.gambia?.community?.data, hh=dashboard.household_surveillance?.gambia;
 const total=(a,i)=>a.reduce((s,x)=>s+x[i],0);
 const animalName=k=>(animalIcons[k-1]||'🐾')+' '+(speciesLabels[k-1]||k);
@@ -195,9 +195,9 @@ const culture=(name,a)=>[name,a?.collected,a?.culture_positive,a?.culture_tested
 const recruitment=r=>bars(['cases','controls','household'].map((k,i)=>[l[k],r?.[k],['#a32c88','#3978b5','#78848d'][i]]));
 if(id==='all'){
 const g=streams.gambia.recruitment.data,n=streams.nigeria.recruitment.data;
-html+=card("Programme overview — two reporting sites",grid(metric('cases',g.cases+n.cases)+metric('controls',g.controls)+metric('household',g.household)+metric('collected',614))+'<p>'+"237 participants; control and household counts from The Gambia only."+'</p>'+recruitment({cases:g.cases+n.cases,controls:g.controls,household:g.household}));
-if(nr&&ga){html+=card("Community surveillance",grid(metric('animal_sampling_records',ga.animal.animal_sampling_records+total(nr.animals,1))+metric('collected',ga.animal.collected+nr.animal_specimens)+metric('environment',ga.environment.collected+total(nr.environment,1)))+reportNote+'<p>'+"Combined animal sampling records and reported animals; specimen totals exclude household sampling."+'</p>'+positiveBars([culture('Gambia — culture',ga.animal),['Nigeria — PCR',total(nr.animals,1),total(nr.animals,2),total(nr.animals,1)]])+'<p>'+"Gambia bar: specimens; Nigeria bar: animals sampled. Assays and units differ."+'</p>');}
-html+=card("Human laboratory — The Gambia",positiveBars([['Culture',597,22,271],['PCR',597,18,76]]));
+html+=card("Programme overview — two reporting sites",grid(metric('cases',g.cases+n.cases)+metric('controls',g.controls)+metric('household',g.household)+metric('collected',streams.gambia.human_collection.data.collected+streams.nigeria.human_collection.data.collected))+'<p>'+"237 participants; control and household counts from The Gambia only."+'</p>'+recruitment({cases:g.cases+n.cases,controls:g.controls,household:g.household}));
+if(nr&&ga){html+=card("Community surveillance — separate sources",reportNote+grid(metric('animal_sampling_records',ga.animal.animal_sampling_records)+metric('collected',ga.animal.collected))+'<p>The Gambia: REDCap stream. Nigeria: separate preliminary report, not pooled.</p>');}
+html+=card("Human laboratory — The Gambia",positiveBars([['Culture',streams.gambia.human_collection.data.collected,streams.gambia.human_lab.data.culture_positive,streams.gambia.human_lab.data.culture_tested],['PCR',streams.gambia.human_collection.data.collected,streams.gambia.human_lab.data.pcr_positive,streams.gambia.human_lab.data.pcr_tested]]));
 if(nr)html+=card("Community environment",positiveBars([culture('Gambia — culture',ga.environment),['Nigeria — culture',total(nr.environment,1),total(nr.environment,2),total(nr.environment,1)],['Nigeria — PCR',total(nr.environment,1),total(nr.environment,3),total(nr.environment,1)]]));
 html+=card(l.country,ids.map(c=>'<h4>'+esc(dashboard.sites[c].label)+'</h4><p>'+status(streams[c]?.recruitment)+'</p>'+grid(metric('cases',streams[c]?.recruitment?.data?.cases)+metric('collected',streams[c]?.human_collection?.data?.collected))).join(''));
 }else{
@@ -210,8 +210,9 @@ if(id==='nigeria'&&nr){html+=card("Community animals — site report",reportNote
 if(!m&&id!=='nigeria')html+=card(l.community,'<p>'+l.missing+'</p>');
 }
 html+='<article class="programme-kpi" style="grid-column:1/-1"><p>'+"Provisional results. Culture and PCR may overlap. Grey includes specimens awaiting testing; missing results are not zero."+'</p></article>';
+if(id==='all'||id==='gambia'){const q=dashboard.sites.gambia.data,t=q.human_lab.totals;html+=card("The Gambia — site report, "+dashboard.sites.gambia.updated,grid(metric('collected',q.human_specimens.total)+metric('cases',q.recruitment.cohorts[0].enrolled))+positiveBars([['Culture — completed result forms',t.culture_results,t.culture_positive,t.culture_results],['PCR — diarrhoea cases',t.pcr_results,t.pcr_positive,t.pcr_results]])+'<p>'+t.confirmed_positive+' distinct positive participants. The report gives 18 PCR positives in the case row and 17 in the subtotal. The 596 specimens in the report and 597 in the REDCap stream remain unreconciled. Result forms and REDCap records are not directly comparable.</p>');}
 document.getElementById('programme-summary').innerHTML=html;
-if(id==='all'&&dashboard.pooled_demographics?.children&&dashboard.pooled_demographics?.activity)renderPooledDemographics();
+// Older pooled demographics omitted pending a reconciled update.
 document.getElementById('site-status-grid').innerHTML='';
 }
 function renderProgramme(){renderStreams('all');}
