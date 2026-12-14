@@ -1,28 +1,28 @@
 {
   "schema_version": 2,
-  "updated": "23 October 2026",
+  "updated": "4 December 2026",
   "programme": {
     "reporting_sites": 1,
     "headline": [
       {
         "label": "Children screened",
-        "value": 109,
-        "context": "1 site with approved numeric data"
+        "value": 163,
+        "context": "Gambia site report only"
       },
       {
         "label": "Diarrhoea cases enrolled",
-        "value": 61,
-        "context": "1 site with approved numeric data"
+        "value": 81,
+        "context": "Gambia site report only"
       },
       {
         "label": "Human specimens collected",
-        "value": 395,
-        "context": "146 enrolled participants"
+        "value": 596,
+        "context": "230 enrolled participants"
       },
       {
         "label": "Community animals sampled",
-        "value": 122,
-        "context": "1 site with approved numeric data"
+        "value": 223,
+        "context": "Gambia site report only"
       }
     ]
   },
@@ -31,157 +31,157 @@
       "label": "The Gambia",
       "status": "active",
       "note": "Sampling underway",
-      "updated": "23 October 2026",
-      "source": "CCC Gambia site data report · 23 October 2026",
+      "updated": "4 December 2026",
+      "source": "CCC Gambia site data report · 4 December 2026",
       "data": {
         "headline": [
           {
             "label": "Children screened",
-            "value": 109,
+            "value": 163,
             "context": "The Gambia"
           },
           {
             "label": "Diarrhoea cases enrolled",
-            "value": 61,
+            "value": 81,
             "context": "The Gambia"
           },
           {
             "label": "Human specimens collected",
-            "value": 395,
-            "context": "146 enrolled participants"
+            "value": 596,
+            "context": "230 enrolled participants"
           },
           {
             "label": "Community animals sampled",
-            "value": 122,
+            "value": 223,
             "context": "The Gambia"
           }
         ],
         "recruitment": {
-          "screened": 109,
-          "eligible": 90,
+          "screened": 163,
+          "eligible": 124,
           "cohorts": [
             {
               "id": "cases",
               "label": "Diarrhoea cases",
               "sub": "under 5 years",
-              "enrolled": 61,
+              "enrolled": 81,
               "target": 300
             },
             {
               "id": "controls",
               "label": "Community children",
               "sub": "under 5 years",
-              "enrolled": 37,
+              "enrolled": 68,
               "target": 135
             },
             {
               "id": "household",
               "label": "Household members",
               "sub": "all ages",
-              "enrolled": 48,
+              "enrolled": 81,
               "target": null
             }
           ]
         },
         "human_specimens": {
-          "people": 146,
-          "total": 395,
+          "people": 230,
+          "total": 596,
           "types": [
             {
               "label": "Diarrhoea cases",
-              "value": 226,
-              "purpose": "61 enrolled · 226 specimens"
+              "value": 298,
+              "purpose": "81 enrolled · 298 specimens"
             },
             {
               "label": "Community children",
-              "value": 74,
-              "purpose": "37 enrolled · 74 specimens"
+              "value": 136,
+              "purpose": "68 enrolled · 136 specimens"
             },
             {
               "label": "Household members",
-              "value": 95,
-              "purpose": "48 enrolled · 95 specimens"
+              "value": 162,
+              "purpose": "81 enrolled · 162 specimens"
             }
           ],
           "cohorts": [
             {
               "label": "Diarrhoea cases",
-              "people": 61,
-              "total": 226
+              "people": 81,
+              "total": 298
             },
             {
               "label": "Community children",
-              "people": 37,
-              "total": 74
+              "people": 68,
+              "total": 136
             },
             {
               "label": "Household members",
-              "people": 48,
-              "total": 95
+              "people": 81,
+              "total": 162
             }
           ]
         },
         "human_lab": {
           "totals": {
-            "culture_results": 118,
-            "culture_positive": 12,
-            "pcr_results": 40,
-            "pcr_positive": 7,
-            "confirmed_positive": 16,
-            "enrolled": 146
+            "culture_results": 209,
+            "culture_positive": 22,
+            "pcr_results": 76,
+            "pcr_positive": 18,
+            "confirmed_positive": 31,
+            "enrolled": 230
           },
           "cohorts": [
             {
               "label": "Diarrhoea cases",
-              "enrolled": 61,
-              "culture_results": 48,
-              "culture_positive": 7,
-              "pcr_results": 40,
-              "pcr_positive": 7,
-              "confirmed_positive": 11
+              "enrolled": 81,
+              "culture_results": 76,
+              "culture_positive": 10,
+              "pcr_results": 76,
+              "pcr_positive": 18,
+              "confirmed_positive": 19
             },
             {
               "label": "Community children",
-              "enrolled": 37,
-              "culture_results": 27,
-              "culture_positive": 4,
+              "enrolled": 68,
+              "culture_results": 60,
+              "culture_positive": 10,
               "pcr_results": null,
               "pcr_positive": null,
-              "confirmed_positive": 4
+              "confirmed_positive": 10
             },
             {
               "label": "Household members",
-              "enrolled": 48,
-              "culture_results": 43,
-              "culture_positive": 1,
+              "enrolled": 81,
+              "culture_results": 73,
+              "culture_positive": 2,
               "pcr_results": null,
               "pcr_positive": null,
-              "confirmed_positive": 1
+              "confirmed_positive": 2
             }
           ],
           "testing": {
             "culture": {
               "label": "Culture",
               "scope": "All enrolled human cohorts",
-              "tested": 118,
-              "positive": 12,
+              "tested": 209,
+              "positive": 22,
               "specimens": "Rectal swab in ATM for cases; stool in ATM for community children and household members"
             },
             "pcr": {
               "label": "PCR",
               "scope": "Diarrhoea cases only",
-              "eligible": 61,
-              "tested": 40,
-              "positive": 7,
-              "pending": 21,
+              "eligible": 81,
+              "tested": 76,
+              "positive": 18,
+              "pending": 5,
               "specimens": "Dry rectal swab"
             }
           }
         },
         "demographics": {
           "sex": {
-            "male": 81,
-            "female": 65
+            "male": 122,
+            "female": 108
           },
           "child_age": [
             {
@@ -189,23 +189,23 @@
               "bands": [
                 {
                   "label": "0–11 months",
-                  "value": 24
+                  "value": 29
                 },
                 {
                   "label": "12–23 months",
-                  "value": 32
+                  "value": 42
                 },
                 {
                   "label": "24–35 months",
-                  "value": 4
+                  "value": 6
                 },
                 {
                   "label": "36–47 months",
-                  "value": 1
+                  "value": 3
                 },
                 {
                   "label": "48–59 months",
-                  "value": 0
+                  "value": 1
                 }
               ]
             },
@@ -214,15 +214,15 @@
               "bands": [
                 {
                   "label": "0–11 months",
-                  "value": 21
+                  "value": 34
                 },
                 {
                   "label": "12–23 months",
-                  "value": 14
+                  "value": 27
                 },
                 {
                   "label": "24–35 months",
-                  "value": 2
+                  "value": 7
                 },
                 {
                   "label": "36–47 months",
@@ -238,94 +238,101 @@
           "household_age": [
             {
               "label": "Under 5 years",
-              "value": 19
+              "value": 26
             },
             {
               "label": "5 years or older",
-              "value": 29
+              "value": 55
             }
           ]
         },
         "animals": {
           "community": {
-            "sampled": 122,
+            "sampled": 223,
             "target": 400,
-            "specimens": 240,
-            "tested": 117,
-            "positive": 14
+            "specimens": 446,
+            "tested": 221,
+            "positive": 40
           },
           "species": [
             {
               "label": "Chicken / fowl / duck / turkey",
-              "value": 33,
-              "tested": 31,
-              "positive": 10,
+              "value": 71,
+              "tested": 69,
+              "positive": 34,
               "icon": "chicken"
             },
             {
               "label": "Sheep",
-              "value": 32,
-              "tested": 30,
-              "positive": 1,
+              "value": 43,
+              "tested": 43,
+              "positive": 4,
               "icon": "sheep"
             },
             {
               "label": "Goat",
-              "value": 23,
-              "tested": 23,
-              "positive": 1,
+              "value": 30,
+              "tested": 30,
+              "positive": 0,
               "icon": "goat"
             },
             {
               "label": "Pig",
-              "value": 11,
-              "tested": 10,
+              "value": 23,
+              "tested": 23,
               "positive": 1,
               "icon": "pig"
             },
             {
               "label": "Cattle",
-              "value": 15,
-              "tested": 15,
+              "value": 31,
+              "tested": 31,
               "positive": 0,
               "icon": "cattle"
             },
             {
               "label": "Horse / donkey / mule",
-              "value": 8,
-              "tested": 8,
+              "value": 24,
+              "tested": 24,
               "positive": 1,
               "icon": "equid"
+            },
+            {
+              "label": "Ram",
+              "value": 1,
+              "tested": 1,
+              "positive": 0,
+              "icon": "sheep"
             }
           ],
           "household": {
-            "sampled": 15,
-            "specimens": 30,
-            "tested": 14,
-            "positive": 3,
+            "sampled": 27,
+            "specimens": 54,
+            "tested": 23,
+            "positive": 4,
             "species": [
               {
                 "label": "Chicken / fowl / duck / turkey",
                 "icon": "chicken",
-                "animals": 8,
-                "specimens": 16,
-                "tested": 7,
-                "positive": 0
+                "animals": 14,
+                "specimens": 28,
+                "tested": 12,
+                "positive": 1
               },
               {
                 "label": "Sheep",
                 "icon": "sheep",
-                "animals": 4,
-                "specimens": 8,
-                "tested": 4,
+                "animals": 8,
+                "specimens": 16,
+                "tested": 7,
                 "positive": 3
               },
               {
                 "label": "Goat",
                 "icon": "goat",
-                "animals": 3,
-                "specimens": 6,
-                "tested": 3,
+                "animals": 5,
+                "specimens": 10,
+                "tested": 4,
                 "positive": 0
               }
             ]
@@ -334,29 +341,26 @@
         },
         "environment": {
           "environmental": {
-            "collected": 30,
-            "tested": 24,
+            "collected": 54,
+            "tested": 42,
             "positive": 0,
-            "detail": "10 kitchen · 10 eating area · 10 toilet (8 tested per location)"
+            "detail": "18 kitchen · 18 eating area · 18 toilet (14 tested per location)"
           },
           "water": {
-            "collected": 20,
+            "collected": 36,
             "tested": 10,
             "positive": 0,
-            "detail": "10 source (5 tested) · 10 storage (5 tested)"
+            "detail": "18 tap water · 13 jar · 5 bucket"
           },
           "testing_method": "Culture"
         },
         "notes": [
-          "Aggregate operational figures only; no participant-level data are published.",
-          "Source: CCC Gambia site data report, 23 October 2026; case recruitment covers 31 August–8 October 2026.",
-          "Enrolled human cohorts: 61 diarrhoea cases, 37 community children and 48 household members (146 people); 226 + 74 + 95 = 395 specimens.",
-          "Human laboratory results reflect completed results, not all enrolled participants: culture 12/118 positive results; PCR 7/40 positive results (diarrhoea cases only). Sixteen distinct participants positive by culture and/or PCR (11 cases, 4 community children, 1 household member).",
-          "The case positivity percentage in the source (11/48, 22.9%) uses the 48 available culture results, not all 61 enrolled cases. The source reports 13 culture results and 21 PCR tests pending for cases; these denominators should not be treated as final prevalence.",
-          "Community animals: 122 sampled, 240 specimens collected, 117 tested, 14 positive. Household animals: 15 sampled, 30 specimens collected, 14 tested, 3 positive (all among four tested sheep).",
-          "Household environment: 30 specimens collected, 24 tested, none positive. Household water: 20 collected, 10 tested, none positive. Community environmental/water tables in the source report contain incomplete labels and have not been combined with these household totals.",
-          "The source slide on participant demographics contains an unfinished percentage placeholder; demographic counts here are calculated from the cohort tables (81 male, 65 female).",
-          "Targets from the published GETCampy protocol: 300 diarrhoea cases, 135 community children and up to 400 community reservoir animals."
+          "Source: CCC Gambia site data report, 4 December 2026 (recruitment through 3 December).",
+          "Report counts: 596 collected human specimens, 209 completed culture result forms and 76 PCR results. Separate REDCap stream counts use different extraction units and are not interchangeable.",
+          "PCR case row reports 18 positive; subtotal prints 17 with the same 23.68% (18/76). Case row retained; discrepancy unresolved.",
+          "Confirmed positives: 31 distinct participants (19 cases, 10 community children, 2 household members). Screening slide uses 19/75; laboratory table uses 19/76. No prevalence estimate displayed.",
+          "Demographic totals calculated from cohort rows. Community animal counts include one ram. Household animal tested count is ATM specimens, not all collected specimens.",
+          "Protocol targets retained from previous dashboard."
         ]
       }
     },
@@ -394,7 +398,7 @@
     }
   },
   "site": "The Gambia",
-  "source": "CCC Gambia site data report · 9 October 2026",
+  "source": "CCC Gambia site data report · 4 December 2026",
   "site_status": [
     {
       "id": "gambia",
@@ -430,151 +434,151 @@
   "headline": [
     {
       "label": "Children screened",
-      "value": 109,
+      "value": 163,
       "context": "The Gambia"
     },
     {
       "label": "Diarrhoea cases enrolled",
-      "value": 61,
+      "value": 81,
       "context": "The Gambia"
     },
     {
       "label": "Human specimens collected",
-      "value": 395,
-      "context": "146 enrolled participants"
+      "value": 596,
+      "context": "230 enrolled participants"
     },
     {
       "label": "Community animals sampled",
-      "value": 122,
+      "value": 223,
       "context": "The Gambia"
     }
   ],
   "recruitment": {
-    "screened": 109,
-    "eligible": 90,
+    "screened": 163,
+    "eligible": 124,
     "cohorts": [
       {
         "id": "cases",
         "label": "Diarrhoea cases",
         "sub": "under 5 years",
-        "enrolled": 61,
+        "enrolled": 81,
         "target": 300
       },
       {
         "id": "controls",
         "label": "Community children",
         "sub": "under 5 years",
-        "enrolled": 37,
+        "enrolled": 68,
         "target": 135
       },
       {
         "id": "household",
         "label": "Household members",
         "sub": "all ages",
-        "enrolled": 48,
+        "enrolled": 81,
         "target": null
       }
     ]
   },
   "human_specimens": {
-    "people": 146,
-    "total": 395,
+    "people": 230,
+    "total": 596,
     "types": [
       {
         "label": "Diarrhoea cases",
-        "value": 226,
-        "purpose": "61 enrolled · 226 specimens"
+        "value": 298,
+        "purpose": "81 enrolled · 298 specimens"
       },
       {
         "label": "Community children",
-        "value": 74,
-        "purpose": "37 enrolled · 74 specimens"
+        "value": 136,
+        "purpose": "68 enrolled · 136 specimens"
       },
       {
         "label": "Household members",
-        "value": 95,
-        "purpose": "48 enrolled · 95 specimens"
+        "value": 162,
+        "purpose": "81 enrolled · 162 specimens"
       }
     ],
     "cohorts": [
       {
         "label": "Diarrhoea cases",
-        "people": 61,
-        "total": 226
+        "people": 81,
+        "total": 298
       },
       {
         "label": "Community children",
-        "people": 37,
-        "total": 74
+        "people": 68,
+        "total": 136
       },
       {
         "label": "Household members",
-        "people": 48,
-        "total": 95
+        "people": 81,
+        "total": 162
       }
     ]
   },
   "human_lab": {
     "totals": {
-      "culture_results": 118,
-      "culture_positive": 12,
-      "pcr_results": 40,
-      "pcr_positive": 7,
-      "confirmed_positive": 16,
-      "enrolled": 146
+      "culture_results": 209,
+      "culture_positive": 22,
+      "pcr_results": 76,
+      "pcr_positive": 18,
+      "confirmed_positive": 31,
+      "enrolled": 230
     },
     "cohorts": [
       {
         "label": "Diarrhoea cases",
-        "enrolled": 61,
-        "culture_results": 48,
-        "culture_positive": 7,
-        "pcr_results": 40,
-        "pcr_positive": 7,
-        "confirmed_positive": 11
+        "enrolled": 81,
+        "culture_results": 76,
+        "culture_positive": 10,
+        "pcr_results": 76,
+        "pcr_positive": 18,
+        "confirmed_positive": 19
       },
       {
         "label": "Community children",
-        "enrolled": 37,
-        "culture_results": 27,
-        "culture_positive": 4,
+        "enrolled": 68,
+        "culture_results": 60,
+        "culture_positive": 10,
         "pcr_results": null,
         "pcr_positive": null,
-        "confirmed_positive": 4
+        "confirmed_positive": 10
       },
       {
         "label": "Household members",
-        "enrolled": 48,
-        "culture_results": 43,
-        "culture_positive": 1,
+        "enrolled": 81,
+        "culture_results": 73,
+        "culture_positive": 2,
         "pcr_results": null,
         "pcr_positive": null,
-        "confirmed_positive": 1
+        "confirmed_positive": 2
       }
     ],
     "testing": {
       "culture": {
         "label": "Culture",
         "scope": "All enrolled human cohorts",
-        "tested": 118,
-        "positive": 12,
+        "tested": 209,
+        "positive": 22,
         "specimens": "Rectal swab in ATM for cases; stool in ATM for community children and household members"
       },
       "pcr": {
         "label": "PCR",
         "scope": "Diarrhoea cases only",
-        "eligible": 61,
-        "tested": 40,
-        "positive": 7,
-        "pending": 21,
+        "eligible": 81,
+        "tested": 76,
+        "positive": 18,
+        "pending": 5,
         "specimens": "Dry rectal swab"
       }
     }
   },
   "demographics": {
     "sex": {
-      "male": 81,
-      "female": 65
+      "male": 122,
+      "female": 108
     },
     "child_age": [
       {
@@ -582,23 +586,23 @@
         "bands": [
           {
             "label": "0–11 months",
-            "value": 24
+            "value": 29
           },
           {
             "label": "12–23 months",
-            "value": 32
+            "value": 42
           },
           {
             "label": "24–35 months",
-            "value": 4
+            "value": 6
           },
           {
             "label": "36–47 months",
-            "value": 1
+            "value": 3
           },
           {
             "label": "48–59 months",
-            "value": 0
+            "value": 1
           }
         ]
       },
@@ -607,15 +611,15 @@
         "bands": [
           {
             "label": "0–11 months",
-            "value": 21
+            "value": 34
           },
           {
             "label": "12–23 months",
-            "value": 14
+            "value": 27
           },
           {
             "label": "24–35 months",
-            "value": 2
+            "value": 7
           },
           {
             "label": "36–47 months",
@@ -631,94 +635,101 @@
     "household_age": [
       {
         "label": "Under 5 years",
-        "value": 19
+        "value": 26
       },
       {
         "label": "5 years or older",
-        "value": 29
+        "value": 55
       }
     ]
   },
   "animals": {
     "community": {
-      "sampled": 122,
+      "sampled": 223,
       "target": 400,
-      "specimens": 240,
-      "tested": 117,
-      "positive": 14
+      "specimens": 446,
+      "tested": 221,
+      "positive": 40
     },
     "species": [
       {
         "label": "Chicken / fowl / duck / turkey",
-        "value": 33,
-        "tested": 31,
-        "positive": 10,
+        "value": 71,
+        "tested": 69,
+        "positive": 34,
         "icon": "chicken"
       },
       {
         "label": "Sheep",
-        "value": 32,
-        "tested": 30,
-        "positive": 1,
+        "value": 43,
+        "tested": 43,
+        "positive": 4,
         "icon": "sheep"
       },
       {
         "label": "Goat",
-        "value": 23,
-        "tested": 23,
-        "positive": 1,
+        "value": 30,
+        "tested": 30,
+        "positive": 0,
         "icon": "goat"
       },
       {
         "label": "Pig",
-        "value": 11,
-        "tested": 10,
+        "value": 23,
+        "tested": 23,
         "positive": 1,
         "icon": "pig"
       },
       {
         "label": "Cattle",
-        "value": 15,
-        "tested": 15,
+        "value": 31,
+        "tested": 31,
         "positive": 0,
         "icon": "cattle"
       },
       {
         "label": "Horse / donkey / mule",
-        "value": 8,
-        "tested": 8,
+        "value": 24,
+        "tested": 24,
         "positive": 1,
         "icon": "equid"
+      },
+      {
+        "label": "Ram",
+        "value": 1,
+        "tested": 1,
+        "positive": 0,
+        "icon": "sheep"
       }
     ],
     "household": {
-      "sampled": 15,
-      "specimens": 30,
-      "tested": 14,
-      "positive": 3,
+      "sampled": 27,
+      "specimens": 54,
+      "tested": 23,
+      "positive": 4,
       "species": [
         {
           "label": "Chicken / fowl / duck / turkey",
           "icon": "chicken",
-          "animals": 8,
-          "specimens": 16,
-          "tested": 7,
-          "positive": 0
+          "animals": 14,
+          "specimens": 28,
+          "tested": 12,
+          "positive": 1
         },
         {
           "label": "Sheep",
           "icon": "sheep",
-          "animals": 4,
-          "specimens": 8,
-          "tested": 4,
+          "animals": 8,
+          "specimens": 16,
+          "tested": 7,
           "positive": 3
         },
         {
           "label": "Goat",
           "icon": "goat",
-          "animals": 3,
-          "specimens": 6,
-          "tested": 3,
+          "animals": 5,
+          "specimens": 10,
+          "tested": 4,
           "positive": 0
         }
       ]
@@ -727,132 +738,45 @@
   },
   "environment": {
     "environmental": {
-      "collected": 30,
-      "tested": 24,
+      "collected": 54,
+      "tested": 42,
       "positive": 0,
-      "detail": "10 kitchen · 10 eating area · 10 toilet (8 tested per location)"
+      "detail": "18 kitchen · 18 eating area · 18 toilet (14 tested per location)"
     },
     "water": {
-      "collected": 20,
+      "collected": 36,
       "tested": 10,
       "positive": 0,
-      "detail": "10 source (5 tested) · 10 storage (5 tested)"
+      "detail": "18 tap water · 13 jar · 5 bucket"
     },
     "testing_method": "Culture"
   },
   "notes": [
-    "Aggregate operational figures only; no participant-level data are published.",
-    "Source: CCC Gambia site data report, 23 October 2026; case recruitment covers 31 August–8 October 2026.",
-    "Enrolled human cohorts: 61 diarrhoea cases, 37 community children and 48 household members (146 people); 226 + 74 + 95 = 395 specimens.",
-    "Human laboratory results reflect completed results, not all enrolled participants: culture 12/118 positive results; PCR 7/40 positive results (diarrhoea cases only). Sixteen distinct participants positive by culture and/or PCR (11 cases, 4 community children, 1 household member).",
-    "The case positivity percentage in the source (11/48, 22.9%) uses the 48 available culture results, not all 61 enrolled cases. The source reports 13 culture results and 21 PCR tests pending for cases; these denominators should not be treated as final prevalence.",
-    "Community animals: 122 sampled, 240 specimens collected, 117 tested, 14 positive. Household animals: 15 sampled, 30 specimens collected, 14 tested, 3 positive (all among four tested sheep).",
-    "Household environment: 30 specimens collected, 24 tested, none positive. Household water: 20 collected, 10 tested, none positive. Community environmental/water tables in the source report contain incomplete labels and have not been combined with these household totals.",
-    "The source slide on participant demographics contains an unfinished percentage placeholder; demographic counts here are calculated from the cohort tables (81 male, 65 female).",
-    "Targets from the published GETCampy protocol: 300 diarrhoea cases, 135 community children and up to 400 community reservoir animals."
+    "Source: CCC Gambia site data report, 4 December 2026 (recruitment through 3 December).",
+    "Report counts: 596 collected human specimens, 209 completed culture result forms and 76 PCR results. Separate REDCap stream counts use different extraction units and are not interchangeable.",
+    "PCR case row reports 18 positive; subtotal prints 17 with the same 23.68% (18/76). Case row retained; discrepancy unresolved.",
+    "Confirmed positives: 31 distinct participants (19 cases, 10 community children, 2 household members). Screening slide uses 19/75; laboratory table uses 19/76. No prevalence estimate displayed.",
+    "Demographic totals calculated from cohort rows. Community animal counts include one ram. Household animal tested count is ATM specimens, not all collected specimens.",
+    "Protocol targets retained from previous dashboard."
   ],
   "progress": [
     {
       "label": "Diarrhoea cases",
-      "value": 61,
+      "value": 81,
       "target": 300,
       "context": "Gambia enrolment target"
     },
     {
       "label": "Community children",
-      "value": 37,
+      "value": 68,
       "target": 135,
       "context": "Gambia protocol target"
     },
     {
       "label": "Community reservoir animals",
-      "value": 122,
+      "value": 223,
       "target": 400,
       "context": "Up to 100 each: poultry, cattle, equids, goat/sheep/pig"
-    }
-  ],
-  "sampling": [
-    {
-      "site": "The Gambia",
-      "category": "Children screened",
-      "value": 84
-    },
-    {
-      "site": "The Gambia",
-      "category": "Eligible children",
-      "value": 65
-    },
-    {
-      "site": "The Gambia",
-      "category": "Diarrhoea cases enrolled",
-      "value": 46
-    },
-    {
-      "site": "The Gambia",
-      "category": "Community children enrolled",
-      "value": 22
-    },
-    {
-      "site": "The Gambia",
-      "category": "Household members enrolled",
-      "value": 33
-    },
-    {
-      "site": "The Gambia",
-      "category": "Human specimens collected",
-      "value": 280
-    },
-    {
-      "site": "The Gambia",
-      "category": "Index-household animals sampled",
-      "value": 11
-    },
-    {
-      "site": "The Gambia",
-      "category": "Index-household animal specimens",
-      "value": 22
-    },
-    {
-      "site": "The Gambia",
-      "category": "Household environmental specimens",
-      "value": 15
-    },
-    {
-      "site": "The Gambia",
-      "category": "Household water specimens",
-      "value": 10
-    },
-    {
-      "site": "The Gambia",
-      "category": "Community animals sampled",
-      "value": 122
-    },
-    {
-      "site": "The Gambia",
-      "category": "Community animal specimens collected",
-      "value": 240
-    }
-  ],
-  "laboratory": [
-    {
-      "label": "Confirmed human positives",
-      "value": 12,
-      "context": "Current export across enrolled human cohorts"
-    },
-    {
-      "label": "Positive diarrhoea cases",
-      "value": 8,
-      "context": "39 of 46 cases tested; 7 PCR results pending"
-    },
-    {
-      "label": "Positive community animals",
-      "value": 14,
-      "context": "105 tested · 13.3%"
-    },
-    {
-      "label": "Positive household animals",
-      "value": 3,
-      "context": "11 tested"
     }
   ],
   "pooled_demographics": {

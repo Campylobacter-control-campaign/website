@@ -153,7 +153,13 @@ def check_streams(streams):
                 for t,a in v.items():
                     fields=("collected","received","culture_tested","culture_positive")
                     if t=="animal":
-                        keys(a,(*fields,"animal_sampling_records","species_sampling_records"))
+                        keys(a,(*fields,"animal_sampling_records","species_sampling_records",*(("species_results",) if "species_results" in a else ())))
+                        if "species_results" in a:
+                            sr=a["species_results"]
+                            if not isinstance(sr,dict) or set(sr)!=set(a["species_sampling_records"]): fail("Species result keys")
+                            for k,v in sr.items():
+                                counts(v,("sampling_records","tested_sampling_records","positive_sampling_records"))
+                                if v["sampling_records"]!=a["species_sampling_records"][k] or not v["positive_sampling_records"]<=v["tested_sampling_records"]<=v["sampling_records"]: fail("Species result reconciliation")
                         nonneg_int(a["animal_sampling_records"],"animal records")
                         sp=a["species_sampling_records"]
                         if not isinstance(sp,dict) or set(sp)-({str(i) for i in range(1,12)}|{"unknown_or_conflicting"}): fail("Species keys")
