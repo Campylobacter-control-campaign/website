@@ -228,7 +228,7 @@ const positiveBars=items=>{const max=Math.max(1,...items.map(x=>x[1]||0));return
 
 document.getElementById('programme-overview').hidden=false;document.getElementById('site-detail').hidden=true;
 document.getElementById('dashboard-title').textContent=id==='all'?l.overall:dashboard.sites[id].label;
-document.getElementById('dashboard-lead').textContent=l.lead;document.getElementById('updated').textContent='2026-12-04';document.getElementById('source').textContent="REDCap et rapport préliminaire du site nigérian";
+document.getElementById('dashboard-lead').textContent=l.lead;document.getElementById('updated').textContent=dashboard.streams_updated||'2026-12-04';document.getElementById('source').textContent="REDCap et rapport préliminaire du site nigérian";
 let html='';const nr=dashboard.nigeria_site_report, ga=streams.gambia?.community?.data, hh=dashboard.household_surveillance?.gambia;
 const total=(a,i)=>a.reduce((s,x)=>s+x[i],0);
 const animalName=k=>(animalIcons[k-1]||'🐾')+' '+(speciesLabels[k-1]||k);
@@ -238,9 +238,9 @@ const culture=(name,a)=>[name,a?.collected,a?.culture_positive,a?.culture_tested
 const recruitment=r=>bars(['cases','controls','household'].map((k,i)=>[l[k],r?.[k],['#a32c88','#3978b5','#78848d'][i]]));
 if(id==='all'){
 const g=streams.gambia.recruitment.data,n=streams.nigeria.recruitment.data;
-html+=card("Vue d’ensemble — deux sites déclarants",grid(metric('cases',g.cases+n.cases)+metric('controls',g.controls)+metric('household',g.household)+metric('collected',614))+'<p>'+"237 participants ; témoins et membres des ménages : Gambie uniquement."+'</p>'+recruitment({cases:g.cases+n.cases,controls:g.controls,household:g.household}));
+html+=card("Vue d’ensemble — deux sites déclarants",grid(metric('cases',g.cases+n.cases)+metric('controls',g.controls)+metric('household',g.household)+metric('collected',streams.gambia.human_collection.data.collected+streams.nigeria.human_collection.data.collected))+'<p>'+"'+(g.cases+n.cases+g.controls+g.household)+' participants ; témoins et membres des ménages : Gambie uniquement."+'</p>'+recruitment({cases:g.cases+n.cases,controls:g.controls,household:g.household}));
 if(nr&&ga){html+=card("Surveillance communautaire",grid(metric('animal_sampling_records',ga.animal.animal_sampling_records+total(nr.animals,1))+metric('collected',ga.animal.collected+nr.animal_specimens)+metric('environment',ga.environment.collected+total(nr.environment,1)))+reportNote+'<p>'+"Enregistrements animaux et animaux déclarés combinés ; prélèvements des ménages exclus."+'</p>'+positiveBars([culture('Gambia — culture',ga.animal),['Nigeria — PCR',total(nr.animals,1),total(nr.animals,2),total(nr.animals,1)]])+'<p>'+"Gambie : prélèvements ; Nigeria : animaux échantillonnés. Tests et unités différents."+'</p>');}
-html+=card("Laboratoire humain — Gambie",positiveBars([['Culture',597,22,271],['PCR',597,18,76]]));
+html+=card("Laboratoire humain — Gambie",positiveBars([['Culture',streams.gambia.human_collection.data.collected,streams.gambia.human_lab.data.culture_positive,streams.gambia.human_lab.data.culture_tested],['PCR',streams.gambia.human_collection.data.collected,streams.gambia.human_lab.data.pcr_positive,streams.gambia.human_lab.data.pcr_tested]]));
 if(nr)html+=card("Environnement communautaire",positiveBars([culture('Gambia — culture',ga.environment),['Nigeria — culture',total(nr.environment,1),total(nr.environment,2),total(nr.environment,1)],['Nigeria — PCR',total(nr.environment,1),total(nr.environment,3),total(nr.environment,1)]]));
 html+=card(l.country,ids.map(c=>'<h4>'+esc(dashboard.sites[c].label)+'</h4><p>'+status(streams[c]?.recruitment)+'</p>'+grid(metric('cases',streams[c]?.recruitment?.data?.cases)+metric('collected',streams[c]?.human_collection?.data?.collected))).join(''));
 }else{
