@@ -921,36 +921,36 @@
     "gambia": {
       "recruitment": {
         "data": {
-          "screened_record_ids": 163,
-          "eligible": 124,
-          "cases": 81,
-          "controls": 68,
-          "household": 81
+          "screened_record_ids": 176,
+          "eligible": 135,
+          "cases": 91,
+          "controls": 76,
+          "household": 85
         },
         "status": "provisional",
-        "as_of": "2026-12-04"
+        "as_of": "2026-12-14"
       },
       "human_collection": {
         "data": {
-          "collected": 597
+          "collected": 657
         },
         "status": "provisional",
-        "as_of": "2026-12-04"
+        "as_of": "2026-12-14"
       },
       "community": {
         "data": {
           "animal": {
-            "collected": 446,
+            "collected": 466,
             "received": 446,
             "culture_tested": 221,
             "culture_positive": 40,
-            "animal_sampling_records": 223,
+            "animal_sampling_records": 233,
             "species_sampling_records": {
               "1": 71,
               "2": 31,
               "3": 24,
-              "4": 30,
-              "5": 43,
+              "4": 35,
+              "5": 48,
               "6": 1,
               "7": 23
             },
@@ -971,12 +971,12 @@
                 "positive_sampling_records": 1
               },
               "4": {
-                "sampling_records": 30,
+                "sampling_records": 35,
                 "tested_sampling_records": 30,
                 "positive_sampling_records": 0
               },
               "5": {
-                "sampling_records": 43,
+                "sampling_records": 48,
                 "tested_sampling_records": 43,
                 "positive_sampling_records": 4
               },
@@ -1006,7 +1006,7 @@
           }
         },
         "status": "provisional",
-        "as_of": "2026-12-04"
+        "as_of": "2026-12-14"
       },
       "human_lab": {
         "data": {
@@ -1082,19 +1082,19 @@
   },
   "household_surveillance": {
     "gambia": {
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-14",
       "animal": [
-        54,
+        58,
         23,
         4
       ],
       "environment": [
-        54,
-        42,
+        57,
+        43,
         0
       ],
       "water": [
-        36,
+        38,
         10,
         0
       ]
@@ -1152,5 +1152,6 @@
       ]
     ],
     "animal_specimens": 166
-  }
+  },
+  "streams_updated": "2026-12-14"
 }
